@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <filter id="macShadow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feDropShadow dx="0" dy="26" stdDeviation="28" flood-color="#000000" flood-opacity="0.34"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+
+    <linearGradient id="mineralSlate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#262C29"/>
+      <stop offset="54%" stop-color="#181D1B"/>
+      <stop offset="100%" stop-color="#111413"/>
+    </linearGradient>
+
+    <radialGradient id="topLight" cx="50%" cy="14%" r="68%">
+      <stop offset="0%" stop-color="#E6EFEA" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#E6EFEA" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="ghostIvory" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FDFBF7"/>
+      <stop offset="62%" stop-color="#ECE8DF"/>
+      <stop offset="100%" stop-color="#DAD5C9"/>
+    </linearGradient>
+
+    <linearGradient id="bracketGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2EFE8" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#D6D2C7" stop-opacity="0.26"/>
+    </linearGradient>
+
+    <filter id="ghostShadow" filterUnits="userSpaceOnUse" x="220" y="200" width="584" height="600">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#000000" flood-opacity="0.50"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.86" numOctaves="3" stitchTiles="stitch" result="n"/>
+      <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+      <feComponentTransfer in="g" result="a">
+        <feFuncA type="linear" slope="0.038"/>
+      </feComponentTransfer>
+      <feComposite in="a" in2="SourceGraphic" operator="in"/>
+    </filter>
+
+    <clipPath id="squircleClip">
+      <path d="M 383.41 100.00 L 640.59 100.00 C 722.19 100.00, 763.00 100.00, 806.92 113.89 C 854.88 131.34, 892.66 169.12, 910.11 217.08 C 924.00 261.00, 924.00 301.81, 924.00 383.41 L 924.00 640.59 C 924.00 722.19, 924.00 763.00, 910.11 806.92 C 892.66 854.88, 854.88 892.66, 806.92 910.11 C 763.00 924.00, 722.19 924.00, 640.59 924.00 L 383.41 924.00 C 301.81 924.00, 261.00 924.00, 217.08 910.11 C 169.12 892.66, 131.34 854.88, 113.89 806.92 C 100.00 763.00, 100.00 722.19, 100.00 640.59 L 100.00 383.41 C 100.00 301.81, 100.00 261.00, 113.89 217.08 C 131.34 169.12, 169.12 131.34, 217.08 113.89 C 261.00 100.00, 301.81 100.00, 383.41 100.00 Z"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#macShadow)">
+    <path d="M 383.41 100.00 L 640.59 100.00 C 722.19 100.00, 763.00 100.00, 806.92 113.89 C 854.88 131.34, 892.66 169.12, 910.11 217.08 C 924.00 261.00, 924.00 301.81, 924.00 383.41 L 924.00 640.59 C 924.00 722.19, 924.00 763.00, 910.11 806.92 C 892.66 854.88, 854.88 892.66, 806.92 910.11 C 763.00 924.00, 722.19 924.00, 640.59 924.00 L 383.41 924.00 C 301.81 924.00, 261.00 924.00, 217.08 910.11 C 169.12 892.66, 131.34 854.88, 113.89 806.92 C 100.00 763.00, 100.00 722.19, 100.00 640.59 L 100.00 383.41 C 100.00 301.81, 100.00 261.00, 113.89 217.08 C 131.34 169.12, 169.12 131.34, 217.08 113.89 C 261.00 100.00, 301.81 100.00, 383.41 100.00 Z" fill="url(#mineralSlate)"/>
+  </g>
+
+  <g clip-path="url(#squircleClip)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#topLight)"/>
+    <rect x="100" y="100" width="824" height="824" fill="#FFFFFF" filter="url(#grain)"/>
+
+    <!-- Optical viewfinder brackets -->
+    <g fill="none" stroke="url(#bracketGrad)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 232 324 L 232 258 C 232 238, 238 232, 258 232 L 324 232"/>
+      <path d="M 700 232 L 766 232 C 786 232, 792 238, 792 258 L 792 324"/>
+      <path d="M 232 700 L 232 766 C 232 786, 238 792, 258 792 L 324 792"/>
+      <path d="M 700 792 L 766 792 C 786 792, 792 786, 792 766 L 792 700"/>
+    </g>
+
+    <!-- Matte terracotta optical indicator dot -->
+    <circle cx="746" cy="278" r="14" fill="#D97242"/>
+    <circle cx="742" cy="274" r="4" fill="#FFFFFF" fill-opacity="0.45"/>
+
+    <!-- Sculpted satin-ivory ghost -->
+    <g filter="url(#ghostShadow)">
+      <path d="M 512 282 C 412 282, 354 348, 354 448 L 354 644 C 354 672, 370 682, 386 670 C 406 654, 422 638, 440 638 C 458 638, 474 678, 512 678 C 550 678, 566 638, 584 638 C 602 638, 618 654, 638 670 C 654 682, 670 672, 670 644 L 670 448 C 670 348, 612 282, 512 282 Z" fill="url(#ghostIvory)"/>
+      <path d="M 512 282 C 412 282, 354 348, 354 448 L 354 644 C 354 672, 370 682, 386 670 C 406 654, 422 638, 440 638 C 458 638, 474 678, 512 678 C 550 678, 566 638, 584 638 C 602 638, 618 654, 638 670 C 654 682, 670 672, 670 644 L 670 448 C 670 348, 612 282, 512 282 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="2.5"/>
+    </g>
+
+    <!-- Minimalist eyes glancing right -->
+    <rect x="454" y="424" width="38" height="64" rx="19" fill="#181D1B"/>
+    <rect x="552" y="424" width="38" height="64" rx="19" fill="#181D1B"/>
+
+    <!-- Crisp subtle inner rim -->
+    <path d="M 382.77 101.50 L 641.23 101.50 C 722.22 101.50, 762.71 101.50, 806.31 115.28 C 853.90 132.61, 891.39 170.10, 908.72 217.69 C 922.50 261.29, 922.50 301.78, 922.50 382.77 L 922.50 641.23 C 922.50 722.22, 922.50 762.71, 908.72 806.31 C 891.39 853.90, 853.90 891.39, 806.31 908.72 C 762.71 922.50, 722.22 922.50, 641.23 922.50 L 382.77 922.50 C 301.78 922.50, 261.29 922.50, 217.69 908.72 C 170.10 891.39, 132.61 853.90, 115.28 806.31 C 101.50 762.71, 101.50 722.22, 101.50 641.23 L 101.50 382.77 C 101.50 301.78, 101.50 261.29, 115.28 217.69 C 132.61 170.10, 170.10 132.61, 217.69 115.28 C 261.29 101.50, 301.78 101.50, 382.77 101.50 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2.5"/>
+  </g>
+</svg>
